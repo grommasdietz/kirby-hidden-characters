@@ -24,8 +24,9 @@ final class TestEnvironment
      * Bootstraps a Kirby app configured for the playground installation.
      *
      * @param array<string,mixed> $overrides Provide Kirby config overrides for edge cases.
+     * @param array<string,string> $additionalPlugins Optional plugin directory => absolute path map.
      */
-    public static function boot(array $overrides = []): App
+    public static function boot(array $overrides = [], array $additionalPlugins = []): App
     {
         static::captureHandlers();
         static::destroyApp();
@@ -65,7 +66,7 @@ final class TestEnvironment
         // Load plugin entry files with plain require on every boot. Kirby's normal
         // loader uses require_once; after App::destroy() that would leave the static
         // plugin registry empty for later PHPUnit tests in the same PHP process.
-        static::registerPlugins([$paths['project']]);
+        static::registerPlugins([...array_values($additionalPlugins), $paths['project']]);
 
         // Rebuild the App so all freshly registered extensions are applied through
         // Kirby's normal constructor flow before options are baked.

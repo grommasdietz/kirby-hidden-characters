@@ -38,6 +38,8 @@ composer run release:check
 
 Use the shared `tests/TestCase.php` base class to boot Kirby with the playground roots. Add the smallest possible blueprint or content fixtures for new behavior.
 
+Pass a map of plugin directories as the second argument of `bootKirby()` to load other plugins first, such as a fixture plugin in `playground/site/plugins/` or an optional sibling plugin.
+
 ## Panel, asset and browser checks
 
 ```bash
