@@ -45,6 +45,8 @@ The `.pnpmfile.cjs` hook supplies the TypeScript 6 API to TypeScript ESLint whil
 
 [CI](../../.github/workflows/ci.yml) calls the shared [kirby-plugin workflow](https://github.com/grommasdietz/.github) from `grommasdietz/.github`. It runs `composer verify` and `pnpm verify`, the PHP compatibility runs listed in `ci.yml`, Conventional Commit checks for pull request titles and commits, and Actionlint. Add new checks to `composer verify` or `pnpm verify`, not to the workflow.
 
+The compatibility runs test the newest PHP version that Kirby supports. Public repositories, whose Actions minutes are free, also test the versions in between.
+
 After all checks pass in the same run, Dependabot patches and stable minor updates are squash-merged for their exact head commit. Majors, pre-1.0 minors and pre-releases stay open for review. The workflow then dispatches CI on `main`, because merges made with the workflow token do not trigger push runs.
 
 ## GitHub YAML formatting
