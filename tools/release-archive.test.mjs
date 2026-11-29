@@ -28,15 +28,15 @@ test("release archive accepts current metadata and rejects stale versions and mi
       fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
       fs.copyFileSync(original, path.join(root, file));
     }
-    for (const file of [
-      "TEMPLATE_SETUP.md",
-      "licenses",
-      "tools/cleanup-template.php",
-      "tools/init-config.json",
-      "tools/init.php",
-      "tools/switch-license.php",
-    ])
-      fs.rmSync(path.join(root, file), { recursive: true, force: true });
+    // The template checks the archive of a repository after its cleanup.
+    if (fs.existsSync(path.join(root, "tools", "cleanup-template.php"))) {
+      execFileSync("php", ["tools/cleanup-template.php", "--apply"], {
+        cwd: root,
+        stdio: "ignore",
+      });
+    }
+    // The fixture links the dependencies, and only a file pattern matches a link.
+    fs.appendFileSync(path.join(root, ".gitattributes"), "node_modules export-ignore\n");
     fs.symlinkSync(
       path.join(source, "node_modules"),
       path.join(root, "node_modules"),
@@ -79,6 +79,12 @@ test("release archive accepts current metadata and rejects stale versions and mi
     assert.equal(result.status, 1);
     assert.match(result.stderr, /same valid release version/);
     fs.writeFileSync(packagePath, originalPackage);
+    // A root file that `.gitattributes` misses cannot enter the archive.
+    fs.writeFileSync(path.join(root, "stray.config.mjs"), "export default {};\n");
+    result = check();
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /development file entered (runtime )?archive: stray\.config\.mjs/);
+    fs.rmSync(path.join(root, "stray.config.mjs"));
     fs.writeFileSync(path.join(root, ".node-version"), "99\n");
     result = check();
     assert.equal(result.status, 1);

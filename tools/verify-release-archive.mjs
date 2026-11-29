@@ -168,6 +168,11 @@ const forbiddenPrefixes = [
   "tools/",
   "vendor/",
 ];
+// A runtime archive holds no other files at its root, so a new development
+// config cannot enter it unnoticed when `.gitattributes` misses it.
+const rootFiles = new Set(
+  requiredEntries.filter((entry) => !entry.includes("/")),
+);
 const forbiddenFiles = new Set([
   ".env",
   "composer.lock",
@@ -233,7 +238,10 @@ try {
   }
 
   for (const entry of entries) {
-    if (forbiddenFiles.has(entry))
+    if (
+      forbiddenFiles.has(entry) ||
+      (!entry.includes("/") && !rootFiles.has(entry))
+    )
       errors.push(`development file entered archive: ${entry}`);
     if (forbiddenPrefixes.some((prefix) => entry.startsWith(prefix))) {
       errors.push(`development path entered archive: ${entry}`);
