@@ -83,7 +83,7 @@ test("release archive accepts current metadata and rejects stale versions and mi
     fs.writeFileSync(path.join(root, "stray.config.mjs"), "export default {};\n");
     result = check();
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /development file entered (runtime )?archive: stray\.config\.mjs/);
+    assert.match(result.stderr, /development file entered (?:runtime |source )?archive: stray\.config\.mjs/);
     fs.rmSync(path.join(root, "stray.config.mjs"));
     fs.writeFileSync(path.join(root, ".node-version"), "99\n");
     result = check();
