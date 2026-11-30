@@ -37,11 +37,11 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.1",
     "@semantic-release/changelog": "^7.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/commit-analyzer": "^14.0.0-beta.5",
     "@semantic-release/exec": "^7.1.0",
     "@semantic-release/git": "^11.0.1",
     "@semantic-release/github": "^12.0.10",
-    "@semantic-release/release-notes-generator": "^14.1.1",
+    "@semantic-release/release-notes-generator": "^15.0.0-beta.4",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
@@ -53,13 +53,13 @@
     "kirbyup": "^4.0.0",
     "markdownlint-cli": "^0.50.1",
     "prettier": "^3.9.10",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.1",
     "typescript": "^7.0.2",
     "semver": "^7.8.6"
   },
   "private": true,
   "engines": {
-    "node": ">=24 <25",
+    "node": ">=26.13 <27",
     "pnpm": ">=12.21.0 <13"
   }
 }

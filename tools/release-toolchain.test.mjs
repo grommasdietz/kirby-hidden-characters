@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const releaseRoot = path.dirname(
+const releaseRequire = createRequire(
   require.resolve("semantic-release/package.json"),
 );
 
@@ -61,18 +61,21 @@ test("breaking-change footers select a major release with the configured analyze
 });
 
 test("GitHub/Composer release pipeline loads without the unused npm publisher", async () => {
-  const releaseRequire = createRequire(path.join(releaseRoot, "package.json"));
   assert.throws(() => releaseRequire.resolve("@semantic-release/npm"), {
     code: "MODULE_NOT_FOUND",
   });
-  const { default: getConfig } = await import(
-    pathToFileURL(path.join(releaseRoot, "lib/get-config.js"))
+  const { resolveConfig } = await import(
+    pathToFileURL(releaseRequire.resolve("@semantic-release/core"))
   );
-  const { options, plugins } = await getConfig({
-    cwd: root,
-    env: {},
-    logger: { log() {}, error() {}, success() {} },
-  });
+  const { options, plugins } = await resolveConfig(
+    {
+      cwd: root,
+      env: {},
+      logger: { log() {}, error() {}, success() {} },
+    },
+    {},
+    { buildPlugins: true },
+  );
   const configured = options.plugins.map((plugin) =>
     Array.isArray(plugin) ? plugin[0] : plugin,
   );
