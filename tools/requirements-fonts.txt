@@ -1,2 +1,2 @@
-fonttools==4.68.0
+fonttools==4.69.1
 Brotli==1.2.1
