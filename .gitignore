@@ -12,6 +12,7 @@ Thumbs.db
 .env.*
 !.env.example
 !**/.env.example
+.license
 
 # Node
 node_modules/
