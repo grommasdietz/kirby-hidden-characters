@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "description": "Kirby CMS plugin for visualising hidden characters in the Panel",
   "license": "MIT",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "setup": "pnpm install --frozen-lockfile && pnpm exec playwright install chromium",
     "update:dev": "pnpm update --dev",
@@ -54,8 +54,8 @@
     "markdownlint-cli": "^0.50.1",
     "prettier": "^3.9.10",
     "semantic-release": "^26.0.1",
-    "typescript": "^7.0.2",
-    "semver": "^7.8.6"
+    "semver": "^7.8.6",
+    "typescript": "^7.0.2"
   },
   "private": true,
   "engines": {
