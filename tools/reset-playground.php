@@ -57,9 +57,11 @@ if (is_dir($content)) {
 
 if ($resetPlugins) {
     $plugins = $root . '/playground/site/plugins';
-    removeTree($plugins);
-    mkdir($plugins, 0777, true);
-    touch($plugins . '/.gitkeep');
+    foreach (new FilesystemIterator($plugins) as $plugin) {
+        if (!in_array($plugin->getFilename(), ['.gitkeep', 'local-plugin'], true)) {
+            removeTree($plugin->getPathname());
+        }
+    }
 }
 
 fwrite(STDOUT, "Playground runtime state reset.\n");

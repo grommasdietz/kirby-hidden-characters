@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d32f9da5fddc4de063ee379f70308064",
+    "content-hash": "22e8275e355bbfe5c42ad5c0828fe646",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -537,134 +537,6 @@
             ],
             "time": "2020-12-28T12:54:39+00:00",
             "published-time": "2020-12-28T15:05:43+00:00"
-        },
-        {
-            "name": "grommasdietz/kirby-hidden-characters",
-            "version": "3.0.0",
-            "dist": {
-                "type": "path",
-                "url": "..",
-                "reference": "7a23b840ff791315c30c7dc20aa4f335d99d9919"
-            },
-            "require": {
-                "getkirby/composer-installer": "^1.2",
-                "php": "^8.3"
-            },
-            "conflict": {
-                "getkirby/cms": "<6.0 || >=7.0"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.93",
-                "getkirby/cms": "^6.0",
-                "phpunit/phpunit": "^12.5",
-                "vimeo/psalm": "^7.3.2"
-            },
-            "type": "kirby-plugin",
-            "extra": {
-                "kirby": {
-                    "compatible": "^6.0"
-                }
-            },
-            "scripts": {
-                "setup": [
-                    "@php tools/playground-secrets.php",
-                    "composer install -d playground",
-                    "composer install"
-                ],
-                "test": [
-                    "@test:unit",
-                    "@test:integration",
-                    "@test:smoke"
-                ],
-                "test:unit": [
-                    "./vendor/bin/phpunit --testsuite Unit"
-                ],
-                "test:integration": [
-                    "./vendor/bin/phpunit --testsuite Integration"
-                ],
-                "test:smoke": [
-                    "php tests/run.php"
-                ],
-                "test:coverage": [
-                    "./vendor/bin/phpunit --coverage-text"
-                ],
-                "psalm": [
-                    "./vendor/bin/psalm --no-cache --show-info=true"
-                ],
-                "lint": [
-                    "./vendor/bin/php-cs-fixer fix --dry-run --diff"
-                ],
-                "lint:fix": [
-                    "./vendor/bin/php-cs-fixer fix"
-                ],
-                "format": [
-                    "@lint:fix"
-                ],
-                "playground:reset": [
-                    "php tools/reset-playground.php --plugins"
-                ],
-                "playground:seed": [
-                    "php tools/seed-playground.php"
-                ],
-                "release:check": [
-                    "node tools/verify-release-archive.mjs"
-                ],
-                "verify": [
-                    "@verify:composer",
-                    "@lint",
-                    "@psalm",
-                    "@test",
-                    "@notices:check"
-                ],
-                "notices:generate": [
-                    "php tools/generate-third-party-notices.php"
-                ],
-                "post-update-cmd": [
-                    "@notices:generate"
-                ],
-                "update:dev": [
-                    "@composer update phpunit/phpunit vimeo/psalm friendsofphp/php-cs-fixer getkirby/cms --with-all-dependencies"
-                ],
-                "playground:update": [
-                    "@composer --working-dir=playground update --with-all-dependencies"
-                ],
-                "notices:check": [
-                    "@notices:generate",
-                    "git diff --exit-code -- THIRD_PARTY_NOTICES.md"
-                ],
-                "verify:composer": [
-                    "@composer validate --strict --no-check-version",
-                    "@composer check-platform-reqs"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Grommas Dietz",
-                    "email": "info@grommas-dietz.com",
-                    "homepage": "https://grommas-dietz.com",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Kirby CMS plugin for visualising hidden characters in the Panel",
-            "keywords": [
-                "hidden-characters",
-                "kirby",
-                "kirby-cms",
-                "kirby-plugin",
-                "kirby6",
-                "panel"
-            ],
-            "support": {
-                "issues": "https://github.com/grommasdietz/kirby-hidden-characters/issues",
-                "source": "https://github.com/grommasdietz/kirby-hidden-characters",
-                "docs": "https://github.com/grommasdietz/kirby-hidden-characters/blob/main/README.md"
-            },
-            "transport-options": {
-                "relative": true
-            }
         },
         {
             "name": "laminas/laminas-escaper",
@@ -1522,9 +1394,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "grommasdietz/kirby-hidden-characters": 20
-    },
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
