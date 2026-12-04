@@ -1,15 +1,9 @@
 {
   "prefer-stable": true,
-  "repositories": [
-    {
-      "type": "path",
-      "url": "../"
-    }
-  ],
   "require": {
-    "php": "^8.3",
-    "grommasdietz/kirby-hidden-characters": "*@dev",
-    "getkirby/cms": "^6.0"
+    "getkirby/cms": "^6.0",
+    "getkirby/composer-installer": "^1.2",
+    "php": "^8.3"
   },
   "config": {
     "platform": {
@@ -19,5 +13,8 @@
       "getkirby/composer-installer": true,
       "php-http/discovery": true
     }
+  },
+  "conflict": {
+    "getkirby/cms": "<6.0 || >=7.0"
   }
 }

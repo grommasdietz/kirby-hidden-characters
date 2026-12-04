@@ -49,6 +49,7 @@ playground/site/accounts/
 playground/site/logs/
 playground/site/sessions/
 playground/site/plugins/*
+!/playground/site/plugins/local-plugin/
 !playground/site/plugins/.gitkeep
 
 # Local databases and token stores
