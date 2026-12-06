@@ -52,7 +52,7 @@
     "husky": "^9.1.7",
     "kirbyup": "^4.0.0",
     "markdownlint-cli": "^0.50.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "semantic-release": "^26.0.1",
     "semver": "^7.8.6",
     "typescript": "^7.0.2"
