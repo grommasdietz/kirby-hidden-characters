@@ -85,6 +85,19 @@ test("release archive accepts current metadata and rejects stale versions and mi
     assert.equal(result.status, 1);
     assert.match(result.stderr, /development file entered (?:runtime |source )?archive: stray\.config\.mjs/);
     fs.rmSync(path.join(root, "stray.config.mjs"));
+    // A local file below the root cannot enter it either, even when it was
+    // committed and `.gitattributes` misses it.
+    fs.mkdirSync(path.join(root, "lib"), { recursive: true });
+    fs.writeFileSync(path.join(root, "lib", ".env"), "SECRET=fixture\n");
+    git("add", "--force", "lib/.env");
+    git("commit", "-qm", "chore: commit a local file");
+    result = check();
+    assert.equal(result.status, 1);
+    assert.match(
+      result.stderr,
+      /local or generated path entered (?:runtime |source )?archive: lib\/\.env/,
+    );
+    git("reset", "-q", "--hard", "HEAD~1");
     fs.writeFileSync(path.join(root, ".node-version"), "99\n");
     result = check();
     assert.equal(result.status, 1);

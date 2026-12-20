@@ -180,6 +180,16 @@ const forbiddenFiles = new Set([
   ".pnpmfile.cjs",
   "pnpm-lock.yaml",
 ]);
+const alwaysForbidden = [
+  /(^|\/)\.DS_Store$/,
+  /(^|\/)\.env$/,
+  /(^|\/)\.phpunit\.cache(\/|$)/,
+  /(^|\/)__MACOSX(\/|$)/,
+  /(^|\/)node_modules(\/|$)/,
+  /(^|\/)playwright-report(\/|$)/,
+  /(^|\/)test-results(\/|$)/,
+  /(^|\/)vendor(\/|$)/,
+];
 
 function archiveCurrentWorktree() {
   const indexPath = path.join(temporaryDirectory, "index");
@@ -238,6 +248,8 @@ try {
   }
 
   for (const entry of entries) {
+    if (alwaysForbidden.some((pattern) => pattern.test(entry)))
+      errors.push(`local or generated path entered archive: ${entry}`);
     if (
       forbiddenFiles.has(entry) ||
       (!entry.includes("/") && !rootFiles.has(entry))
