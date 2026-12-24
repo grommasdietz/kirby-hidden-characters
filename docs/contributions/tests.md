@@ -45,7 +45,6 @@ Pass a map of plugin directories as the second argument of `bootKirby()` to load
 ```bash
 pnpm run build:check
 pnpm run lint
-pnpm run test:bundle
 pnpm run test:assets
 pnpm run test:archive
 pnpm run docs:verify

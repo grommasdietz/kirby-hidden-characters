@@ -70,7 +70,7 @@
     "format": "@lint:fix",
     "playground:reset": "php tools/reset-playground.php --plugins",
     "playground:seed": "php tools/seed-playground.php",
-    "release:check": "node tools/verify-release-archive.mjs",
+    "release:check": "pnpm exec kirby-plugin-tools archive",
     "verify": [
       "@verify:composer",
       "@lint",
@@ -78,14 +78,11 @@
       "@test",
       "@notices:check"
     ],
-    "notices:generate": "php tools/generate-third-party-notices.php",
+    "notices:generate": "pnpm exec kirby-plugin-tools notices",
     "post-update-cmd": "@notices:generate",
     "update:dev": "@composer update phpunit/phpunit vimeo/psalm friendsofphp/php-cs-fixer getkirby/cms --with-all-dependencies",
     "playground:update": "@composer --working-dir=playground update --with-all-dependencies",
-    "notices:check": [
-      "@notices:generate",
-      "git diff --exit-code -- THIRD_PARTY_NOTICES.md"
-    ],
+    "notices:check": "pnpm exec kirby-plugin-tools notices --check",
     "verify:composer": [
       "@composer validate --strict --no-check-version",
       "@composer check-platform-reqs"

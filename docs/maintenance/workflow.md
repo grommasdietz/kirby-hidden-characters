@@ -10,7 +10,7 @@ feat(panel): support the next Kirby major
 BREAKING CHANGE: This release requires the new Kirby Panel runtime.
 ```
 
-When merging with squash, preserve that footer in the squash commit. Verify the release toolchain with `node --test tools/release-toolchain.test.mjs` before publishing changes to release configuration or breaking-change handling.
+When merging with squash, preserve that footer in the squash commit. Verify the release toolchain with `pnpm run test:release` before publishing changes to release configuration or breaking-change handling.
 
 The release transaction:
 
