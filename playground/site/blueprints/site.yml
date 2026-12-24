@@ -3,9 +3,9 @@ title: Playground
 tabs:
   content:
     label: Content
-    sections:
+    fields:
       pages:
-        type: pages
+        type: pagelist
 
   fields:
     label: Fields
