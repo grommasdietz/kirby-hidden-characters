@@ -202,6 +202,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      '@grommasdietz/kirby-plugin-tools':
+        specifier: github:grommasdietz/kirby-plugin-tools#semver:^1.0.0
+        version: https://codeload.github.com/grommasdietz/kirby-plugin-tools/tar.gz/29617b6c77346d39f9625d790cb4b685921c136c
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -259,9 +262,6 @@ importers:
       semantic-release:
         specifier: ^26.0.2
         version: 26.0.2(supports-color@7.2.0)
-      semver:
-        specifier: ^7.8.6
-        version: 7.8.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -518,6 +518,12 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@grommasdietz/kirby-plugin-tools@https://codeload.github.com/grommasdietz/kirby-plugin-tools/tar.gz/29617b6c77346d39f9625d790cb4b685921c136c':
+    resolution: {gitHosted: true, integrity: sha512-2Ctijc3sHG/le3GTwqThLpUJk2pski1w5FlZJCulg/PTw0GqQ3eJDJ0suFFJYhKCDDvdvedCpTKHIkaMhnn5yA==, tarball: https://codeload.github.com/grommasdietz/kirby-plugin-tools/tar.gz/29617b6c77346d39f9625d790cb4b685921c136c}
+    version: 1.0.0
+    engines: {node: '>=26.13 <27', pnpm: '>=12.21.0 <13'}
+    hasBin: true
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3142,6 +3148,10 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@grommasdietz/kirby-plugin-tools@https://codeload.github.com/grommasdietz/kirby-plugin-tools/tar.gz/29617b6c77346d39f9625d790cb4b685921c136c':
+    dependencies:
+      semver: 7.8.6
 
   '@humanfs/core@0.19.2':
     dependencies:
