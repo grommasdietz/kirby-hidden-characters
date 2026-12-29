@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 $root = dirname(__DIR__);
 $resetPlugins = in_array('--plugins', $argv, true);

@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /**
  * Small helper to create or delete a Panel user for automated tests.
@@ -17,7 +17,6 @@ declare(strict_types=1);
  *   KIRBY_USER_NAME
  *   KIRBY_USER_ROLE
  */
-
 $rootAutoload = __DIR__ . '/../vendor/autoload.php';
 $playgroundAutoload = __DIR__ . '/../playground/vendor/autoload.php';
 

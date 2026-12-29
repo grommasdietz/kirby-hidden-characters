@@ -1,12 +1,12 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace GrommasDietz\HiddenCharacters\Tests\Support;
 
+use FilesystemIterator;
 use Kirby\Cms\App;
 use Kirby\Filesystem\Dir;
-use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
