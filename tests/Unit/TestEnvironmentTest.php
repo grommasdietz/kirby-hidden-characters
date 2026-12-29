@@ -1,12 +1,12 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace GrommasDietz\HiddenCharacters\Tests\Unit;
 
-use Kirby\Cms\App;
 use GrommasDietz\HiddenCharacters\Tests\Support\TestEnvironment;
 use GrommasDietz\HiddenCharacters\Tests\TestCase;
+use Kirby\Cms\App;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 

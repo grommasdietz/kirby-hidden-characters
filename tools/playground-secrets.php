@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /** @return array{'content.salt': string, 'cookie.key': string} */
 return (static function (): array {
